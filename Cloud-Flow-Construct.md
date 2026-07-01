@@ -1,4 +1,4 @@
-Every Power Automate Cloud Flow should be built to best practice and to make sure that we incorporate the correct levels of protection and monitoring that we can. To achieve this, we utilize the Scope Action and apply the **Try, Catch, Finally Methodology**. The way every flow should be constructed is shown in the **GLOBAL | Example Flow Construct | Power Automate** that is available in the **Environment_Configurator solution**. Screen shots are also shown below.
+Every Power Automate Cloud Flow should be built to best practice and to make sure that we incorporate the correct levels of protection and monitoring that we can. To achieve this, we utilize the Scope Action and apply the **Try, Catch, Finally Methodology**.
 
 ## References
 [Reference for functions in workflow expressions - Azure Logic Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/logic-apps/expression-functions-reference#workflow)
