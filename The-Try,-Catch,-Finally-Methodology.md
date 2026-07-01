@@ -2,9 +2,7 @@ Think of **try / catch / finally** as a **safety net** for your code. When your 
 try / catch / finally lets you:
 
 ✅ **Try** something risky
-
 ✅ **Catch** problems if they happen (instead of crashing)
-
 ✅ **Finally** do cleanup no matter what
 
 ### 1. Try - “Attempt this”
