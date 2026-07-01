@@ -27,21 +27,21 @@ Every Power Automate Cloud Flow should be built to best practice and to make sur
     - Catch
     - Finally
 
-**N.B. Be conscious of your actual need for variables and whether they will indeed vary, or whether you just need a static value. Variables can cause limitations and diminish performance if they are used within loops etc. try using a compose action if you can. If you need to get an array from a loop, you can still use a compose action and apply the [Pieter method](https://sharepains.com/2020/03/11/pieters-method-for-advanced-in-flows/).**
+``N.B. Be conscious of your actual need for variables and whether they will indeed vary, or whether you just need a static value. Variables can cause limitations and diminish performance if they are used within loops etc. try using a compose action if you can. If you need to get an array from a loop, you can still use a compose action and apply the [Pieter method](https://sharepains.com/2020/03/11/pieters-method-for-advanced-in-flows/).``
 
-> Screenshot required
+![Screen Shot of the Flow Construct](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FlowConstruct.png)
 
 ### The Try Scope
 All of your working flow should be added to the Try scope. If any part within that then fails, it will fail the whole scope and allow you to 'catch' this issue in your next step.
 
-N.B. the screen shot below shows a send email action in the Scope for demonstrative purposes but this will segway into your awareness of the requirement details on the **Automated Emails** page.
+``The screen shot below shows a send email action in the Scope for demonstrative purposes but this will segway into your awareness of the requirement details on the **Automated Emails** page.``
 
-> Screenshot required
+![Screen Shot of the try Scope](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FlowTryExpanded.png)
 
 ### The Catch Scope
 Configure run after for the Catch scope to process only when the Try scope has failed. 
 
-> Screenshot required
+![Screen Shot of the Catch Scope Configuration](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/CatchScopeConfigureRunAfter.png)
 
 Within the Catch Scope you will need to add three actions:
 - A Filter Array Action named Filter Try Results for Failed Action
@@ -57,9 +57,10 @@ Within the Catch Scope you will need to add three actions:
     - ErrorDetails: ``@{outputs('Try_Failed_Result_Details')?['error']?['message']}``
     - Flow Failure Date Time: ``@{utcNow()}``
 - A Set Variable action 
-N.B. All of these can be copied and pasted straight into your child flow action
 
-> Screenshot required
+``All of these can be copied and pasted straight into your child flow action``
+
+![Screen shot of the Catch Scope](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FlowCatchExpanded.png)
 
 ### The Finally Scope
 
@@ -69,15 +70,15 @@ Configure the Finally scope to run at all times i.e. if the Catch step is:
 - Is skipped, or
 - Has timed out
 
-> Screenshot required
+![Screen Shot of the Finally Scope Configuration](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FinallyScopeConfigureRunAfter.png)
 
 You may need to add further outputs to pass back to a Application or a Parent Flow but you must always include the Flow detail so that it can be linked with any Parent Flows or to provide this detail to a Power App.
 
 - Child flow: ``@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']['name'])}``
 
-> Screenshot required
+![Screen Shot of the Finally Scope](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FlowFinallyExpanded.png)
 
-N.B. If you are creating a child flow, it is good practice to add a parameter of the same expression in your child flow trigger so that the child flow has an internal record of the parent flow that triggered it.
+``If you are creating a child flow, it is good practice to add a parameter of the same expression in your child flow trigger so that the child flow has an internal record of the parent flow that triggered it.``
 
 ### Terminate
 Because the last action in the flow (the 'Finally' Scope) will succeed, the overall result of the flow will always be a success. By adding a terminate at the end with the FlowStatus variable, this should give a true reflection when reviewing all runs in power automate.
@@ -85,4 +86,4 @@ Because the last action in the flow (the 'Finally' Scope) will succeed, the over
 - The variable is initialized with **Succeeded** i.e. if it succeeds this will be the Terminate Status.
 - If the Catch Scope is triggered (something fails) the variable will be adjusted to **Failed** ergo making the Terminate Status the same.
 
-> Screenshot required
+![Screen Shot of the terminate Action](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FlowTerminateExpanded.png)
