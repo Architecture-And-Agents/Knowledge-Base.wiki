@@ -2,6 +2,7 @@ Every Power Automate Cloud Flow should be built to best practice and to make sur
 
 ## References
 [Reference for functions in workflow expressions - Azure Logic Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/logic-apps/expression-functions-reference#workflow)
+
 [Employ robust error handling - Power Automate | Microsoft Learn](https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling)
 
 ### Overview and completion steps
