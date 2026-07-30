@@ -5,7 +5,7 @@ Every Power Automate Cloud Flow should be built to best practice and to make sur
 [Reference for functions in workflow expressions - Azure Logic Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/logic-apps/expression-functions-reference#workflow)
 [Employ robust error handling - Power Automate | Microsoft Learn](https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling)
 
-### Completion steps
+## Completion steps
 
 - Each flow should obviously start with a trigger, 
 - All variables should then be initialized (and name correctly e.g. Initialize IsUserAdmin instead of 'Initialize variable',
