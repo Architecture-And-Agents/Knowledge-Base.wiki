@@ -6,12 +6,12 @@ Its purpose is to remove ambiguity from the word "done". Without it, one develop
 
 ## References
 
-[Definition of Done | Scrum.org](https://www.scrum.org/resources/what-definition-done)
-[Power Apps Coding Guidelines | Microsoft Learn](https://learn.microsoft.com/en-us/power-apps/guidance/)
-[Application Lifecycle Management (ALM) with Microsoft Power Platform | Microsoft Learn](https://learn.microsoft.com/en-us/power-platform/alm/)
-[Power Platform Well-Architected - Power Platform](https://learn.microsoft.com/en-us/power-platform/well-architected/)
-[Microsoft 365 Gallery](https://learn.microsoft.com/en-us/microsoft-365/community/glossary)
-[What is Functional testing? Types & Examples | OpenText](https://www.opentext.com/what-is/functional-testing)
+[Definition of Done | Scrum.org](https://www.scrum.org/resources/what-definition-done)  
+[Power Apps Coding Guidelines | Microsoft Learn](https://learn.microsoft.com/en-us/power-apps/guidance/)  
+[Application Lifecycle Management (ALM) with Microsoft Power Platform | Microsoft Learn](https://learn.microsoft.com/en-us/power-platform/alm/)  
+[Power Platform Well-Architected - Power Platform](https://learn.microsoft.com/en-us/power-platform/well-architected/)  
+[Microsoft 365 Gallery](https://learn.microsoft.com/en-us/microsoft-365/community/glossary)  
+[What is Functional testing? Types & Examples | OpenText](https://www.opentext.com/what-is/functional-testing)  
 
 ## How it works
 
