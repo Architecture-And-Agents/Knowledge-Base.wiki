@@ -27,7 +27,8 @@ Every Power Automate Cloud Flow should be built to best practice and to make sur
     - Catch
     - Finally
 
-``N.B. Be conscious of your actual need for variables and whether they will indeed vary, or whether you just need a static value. Variables can cause limitations and diminish performance if they are used within loops etc. try using a compose action if you can. If you need to get an array from a loop, you can still use a compose action and apply the [Pieter method](https://sharepains.com/2020/03/11/pieters-method-for-advanced-in-flows/).``
+``N.B. Be conscious of your actual need for variables and whether they will indeed vary, or whether you just need a static value. Variables can cause limitations and diminish performance if they are used within loops etc. try using a compose action if you can. If you need to get an array from a loop, you can still use a compose action and apply the Pieter method.``
+[The Pieter Method | SharePains](https://sharepains.com/2020/03/11/pieters-method-for-advanced-in-flows/)
 
 ![Screen Shot of the Flow Construct](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/FlowConstruct.png)
 
