@@ -4,7 +4,7 @@
 
 Consistent naming standards are a critical component of Power Platform governance. As applications and automations grow in complexity, clear naming conventions improve maintainability, readability, supportability, accessibility, and collaboration across development teams.
 
-Microsoft provides comprehensive guidance for naming controls, variables, screens, and code structures within Power Apps. Buckeye follows Microsoft's recommended best practices wherever possible, with a small number of exceptions that have been intentionally adopted to improve accessibility, consistency, and long-term supportability within our environment. 【1-81e41c】【2-1e1df7】
+Microsoft provides comprehensive guidance for naming controls, variables, screens, and code structures within Power Apps. Buckeye follows Microsoft's recommended best practices wherever possible, with a small number of exceptions that have been intentionally adopted to improve accessibility, consistency, and long-term supportability within our environment. 
 
 The standards outlined in this document should be applied to all new Canvas Apps, Power Automate Cloud Flows, Components, and supporting solution artifacts.
 
@@ -36,7 +36,7 @@ Microsoft recommends that screen names:
 - Use plain language.
 - Include spaces for improved accessibility.
 - Avoid unnecessary abbreviations.
-- Be easily understood when read aloud by screen readers. 【1-81e41c】
+- Be easily understood when read aloud by screen readers.
 
 Examples provided in Microsoft's guidance include:
 
@@ -50,13 +50,13 @@ or
 Home Screen
 ```
 
-Buckeye has adopted the second approach:
+I prefer the second approach:
 
 ```text
 Home Screen
 ```
 
-This convention has been selected because screen readers announce the name more naturally for users requiring accessibility assistance. Additionally, Buckeye uses **Pascal Case for Screen Names only**, allowing screen names to remain both user-friendly and visually consistent.
+This convention has been selected because screen readers announce the name more naturally for users requiring accessibility assistance. Additionally, I prefer **Pascal Case for Screen Names only**, allowing screen names to remain both user-friendly and visually consistent.
 
 ### Examples
 
@@ -79,9 +79,9 @@ EmpProfDetails
 
 # Object Naming
 
-Microsoft recommends using standardized prefixes to identify control types, followed by a meaningful description of the control's purpose. This improves readability and simplifies formula creation and troubleshooting. 【1-81e41c】
+Microsoft recommends using standardized prefixes to identify control types, followed by a meaningful description of the control's purpose. This improves readability and simplifies formula creation and troubleshooting.
 
-Buckeye follows Microsoft's control prefix recommendations while extending the naming convention to include the screen abbreviation. This helps reduce naming collisions in larger applications and assists developers when searching application objects.
+My preference is to follows Microsoft's control prefix recommendations while extending the naming convention to include the screen abbreviation. This helps reduce naming collisions in larger applications and assists developers when searching application objects.
 
 ## Format
 
@@ -151,9 +151,9 @@ gal_HS_activeRequests
 
 # Variable Naming
 
-Microsoft recommends using consistent naming standards to identify variables and collections. Variable names should clearly communicate their purpose and scope within the application. 【1-81e41c】
+Microsoft recommends using consistent naming standards to identify variables and collections. Variable names should clearly communicate their purpose and scope within the application.
 
-Buckeye adopts scope-based prefixes while intentionally **not** including data-type indicators.
+I like to adopt scope-based prefixes while intentionally **not** including data-type indicators.
 
 ## Supported Prefixes
 
@@ -211,7 +211,7 @@ strEmployeeName
 numRequestCount
 ```
 
-Buckeye does not require this approach because Power Apps Studio makes variable types readily visible during development. Repeating data types within variable names adds additional complexity while providing limited practical value to developers maintaining the application.
+I personally don't care for this approach because Power Apps Studio makes variable types readily visible during development. Repeating data types within variable names adds additional complexity while providing limited practical value to developers maintaining the application.
 
 The priority should be ensuring that the variable name clearly communicates its purpose rather than its underlying data type.
 
@@ -247,9 +247,9 @@ tblEmployees
 
 # Code Commenting / In-App Commenting
 
-Code readability is a key Microsoft recommendation for maintainable applications. Comments and documentation help developers understand logic, troubleshoot issues, and safely enhance applications over time. 【1-81e41c】【2-1e1df7】
+Code readability is a key Microsoft recommendation for maintainable applications. Comments and documentation help developers understand logic, troubleshoot issues, and safely enhance applications over time.
 
-Buckeye expects developers to add comments whenever code contains anything beyond a simple expression.
+Developers should add comments whenever code contains anything beyond a simple expression.
 
 Consider the following principles:
 
@@ -421,4 +421,10 @@ HRS | SOS | Administration
 
 # Summary
 
-Buckeye's naming standards are aligned with Microsoft's Power Apps coding and readability recommendations, while incorporating several intentional deviations designed to
+I align my naming standards with Microsoft's Power Apps coding and readability recommendations, while incorporating several intentional deviations designed to improve accessibility, reduce naming conflicts, and simplify maintenance. These standards promote:
+
+- Improved readability
+- Better accessibility compliance
+- Faster troubleshooting
+- Easier application support
+- Consistent development practices431- Improved knowledge sharing across the team432- Long-term maintainability of Power Platform solutions433 434All Power Platform solutions developed within Buckeye should follow these standards unless an approved exception has been documented.
