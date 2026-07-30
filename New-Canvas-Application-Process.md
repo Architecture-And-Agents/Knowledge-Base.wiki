@@ -1,7 +1,7 @@
 The following process is to be followed whenever a new Canvas Application needs to be created
 	
 1. Create new Canvas Application (via a new solution)
-2. Adjust Settings - [Canvas App Settings]()
+2. Adjust Settings - [Canvas App Settings](https://github.com/Architecture-And-Agents/Knowledge-Base/wiki/Canvas-Application-Settings)
 3. Add Formula Code - [Canvas App (Named) Formulas]()
 4. Add the flow GLOBAL | GET Environment Variables for Canvas App
 5. Set the theme - [Modern controls and themes]()
