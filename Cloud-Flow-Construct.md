@@ -1,8 +1,8 @@
+## Overview 
 Every Power Automate Cloud Flow should be built to best practice and to make sure that we incorporate the correct levels of protection and monitoring that we can. To achieve this, we utilize the Scope Action and apply the [Try, Catch, Finally Methodology](https://github.com/Architecture-And-Agents/Knowledge-Base/wiki/The-Try,-Catch,-Finally-Methodology).
 
 ## References
 [Reference for functions in workflow expressions - Azure Logic Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/logic-apps/expression-functions-reference#workflow)
-
 [Employ robust error handling - Power Automate | Microsoft Learn](https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling)
 
 ### Overview and completion steps
@@ -10,7 +10,7 @@ Every Power Automate Cloud Flow should be built to best practice and to make sur
 - Each flow should obviously start with a trigger, 
 - All variables should then be initialized (and name correctly e.g. Initialize IsUserAdmin instead of 'Initialize variable',
 - In the Buckeye Flow Construct, another String variable of FlowStatus is initialized
-    - This is used in the catch scope (explained below) so that we can ensure the flow is terminated with the correct status
+   - This is used in the catch scope (explained below) so that we can ensure the flow is terminated with the correct status
 
 ![Screenshot of initializing the FlowStatus Variable](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/InitializeFlowStatus.png)
 
