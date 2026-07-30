@@ -1,5 +1,3 @@
-# Power Platform Naming and Coding Standards
-
 ## Overview
 
 Consistent naming standards are a critical component of Power Platform governance. As applications and automations grow in complexity, clear naming conventions improve maintainability, readability, supportability, accessibility, and collaboration across development teams.
