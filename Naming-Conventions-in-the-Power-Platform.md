@@ -4,31 +4,121 @@
 
 Consistent naming standards are a critical component of Power Platform governance. As applications and automations grow in complexity, clear naming conventions improve maintainability, readability, supportability, accessibility, and collaboration across development teams.
 
-Microsoft provides comprehensive guidance for naming controls, variables, screens, and code structures within Power Apps. Buckeye follows Microsoft's recommended best practices wherever possible, with a small number of exceptions that have been intentionally adopted to improve accessibility, consistency, and long-term supportability within our environment. 
+Microsoft provides comprehensive guidance for naming controls, variables, screens, and code structures within Power Apps. I  follow Microsoft's recommended best practices wherever possible, with a small number of exceptions that have been intentionally adopted to improve accessibility, consistency, and long-term supportability within our environment.
 
 The standards outlined in this document should be applied to all new Canvas Apps, Power Automate Cloud Flows, Components, and supporting solution artifacts.
 
----
-
-# References
+## References
 
 - [Power Apps Coding Guidelines | Microsoft Learn](https://learn.microsoft.com/en-us/power-apps/guidance/)
 - [Code Readability Best Practices | Microsoft Learn](https://learn.microsoft.com/en-us/power-apps/guidance/coding-guidelines/code-readability)
 - [Power Platform Naming Conventions | Dynamics 365 Community](https://community.dynamics.com/blogs/post/?postid=a477a5d3-ec0e-f011-9988-6045bddb81f0)
 
----
+## Solution Component Naming Standards
 
-# Table of Contents
+Naming standards begin at the solution level. Every component packaged inside a solution should follow a consistent, department-scoped convention. The Canvas App object standards in the sections that follow apply within an application; the standards below apply to the solution and its components.
 
-1. Screen Names
-2. Object Naming
-3. Variable Naming
-4. Code Commenting / In-App Commenting
-5. Solution Component Naming Standards
+### Solution Name
 
----
+#### Format
 
-# Screen Names
+```text
+<<Department Code>> | <<Solution Name>>
+```
+
+#### Example
+
+```text
+HRS | Staff Onboarding System
+```
+
+### Application Name
+
+#### Format
+
+```text
+<<Department Code>>-<<Solution Abbreviation>>-<<Application Short Name>>
+```
+
+#### Example
+
+```text
+HRS-Staff Onboarding System
+```
+
+If the application represents the primary artifact within the solution, there is no need to repeat the solution abbreviation when the application name already matches the solution name.
+
+### Power Automate Cloud Flow Name
+
+#### Format
+
+```text
+<<Department Code>> | <<Solution Abbreviation>> | <<Flow Name>>
+```
+
+#### Example
+
+```text
+HRS | SOS | Update Master Record
+```
+
+### Environment Variables
+
+#### Format
+
+```text
+<<Department Code>> | <<Solution Abbreviation>> | <<Variable Type>> | <<Variable Name>>
+```
+
+#### Examples
+
+```text
+HRS | SOS | SharePoint Site
+```
+
+```text
+HRS | SOS | SP List | Approvers
+```
+
+### Connection References
+
+#### Format
+
+```text
+<<Department Code>> | <<Solution Abbreviation>> | <<Connection>>
+```
+
+#### Example
+
+```text
+HRS | SOS | SharePoint
+```
+
+### Other Solution Objects
+
+When a component type is not specifically defined, apply the following standard:
+
+#### Format
+
+```text
+<<Department Code>> | <<Solution Abbreviation>> | <<Object Name>>
+```
+
+#### Examples
+
+```text
+HRS | SOS | Employee API
+```
+
+```text
+HRS | SOS | Manager Approver
+```
+
+```text
+HRS | SOS | Administration
+```
+
+## Screen Names
 
 Microsoft recommends that screen names:
 
@@ -58,7 +148,7 @@ Home Screen
 
 This convention has been selected because screen readers announce the name more naturally for users requiring accessibility assistance. Additionally, I prefer **Pascal Case for Screen Names only**, allowing screen names to remain both user-friendly and visually consistent.
 
-### Examples
+#### Examples
 
 ```text
 Home Screen
@@ -75,21 +165,19 @@ HomeScreen
 EmpProfDetails
 ```
 
----
-
-# Object Naming
+## Object Naming
 
 Microsoft recommends using standardized prefixes to identify control types, followed by a meaningful description of the control's purpose. This improves readability and simplifies formula creation and troubleshooting.
 
-My preference is to follows Microsoft's control prefix recommendations while extending the naming convention to include the screen abbreviation. This helps reduce naming collisions in larger applications and assists developers when searching application objects.
+My preference is to follow Microsoft's control prefix recommendations while extending the naming convention to include the screen abbreviation. This helps reduce naming collisions in larger applications and assists developers when searching application objects.
 
-## Format
+### Format
 
 ```text
 <ControlPrefix>_<ScreenInitials>_<ControlDescription>
 ```
 
-## Example
+### Example
 
 A text label used as a heading on the Home Screen:
 
@@ -97,7 +185,7 @@ A text label used as a heading on the Home Screen:
 txt_HS_heading
 ```
 
-### Multiple Word Descriptions
+#### Multiple Word Descriptions
 
 When the description contains multiple words, use Camel Case:
 
@@ -117,7 +205,7 @@ lbl_HS_employeeName
 gal_HS_activeRequests
 ```
 
-### Common Control Prefixes
+#### Common Control Prefixes
 
 | Control Type | Prefix |
 |--------------|----------|
@@ -138,7 +226,7 @@ gal_HS_activeRequests
 | Timer | tmr |
 | Component | cmp |
 
-### Example Screen Abbreviations
+#### Example Screen Abbreviations
 
 | Screen Name | Abbreviation |
 |-------------|-------------|
@@ -147,17 +235,15 @@ gal_HS_activeRequests
 | Manager Approval Screen | MAS |
 | Administration Screen | AS |
 
----
-
-# Variable Naming
+## Variable Naming
 
 Microsoft recommends using consistent naming standards to identify variables and collections. Variable names should clearly communicate their purpose and scope within the application.
 
 I like to adopt scope-based prefixes while intentionally **not** including data-type indicators.
 
-## Supported Prefixes
+### Supported Prefixes
 
-### Global Variables
+#### Global Variables
 
 ```text
 varCurrentUser
@@ -167,7 +253,7 @@ varCurrentUser
 varSelectedRequest
 ```
 
-### Collections
+#### Collections
 
 ```text
 colEmployees
@@ -181,7 +267,7 @@ colApprovers
 colActiveRequests
 ```
 
-### Context Variables
+#### Context Variables
 
 ```text
 locIsLoading
@@ -195,7 +281,7 @@ locShowPopup
 locEditMode
 ```
 
-### Why We Do Not Use Data-Type Prefixes
+#### Why We Do Not Use Data-Type Prefixes
 
 Some development standards recommend prefixes such as:
 
@@ -243,9 +329,7 @@ boolRequestApproved
 tblEmployees
 ```
 
----
-
-# Code Commenting / In-App Commenting
+## Code Commenting / In-App Commenting
 
 Code readability is a key Microsoft recommendation for maintainable applications. Comments and documentation help developers understand logic, troubleshoot issues, and safely enhance applications over time.
 
@@ -259,7 +343,7 @@ Consider the following principles:
 - Add comments before complex formulas.
 - Explain assumptions and business rules.
 
-## Example
+### Example
 
 ```powerfx
 // Validate manager approval before submitting request
@@ -269,14 +353,14 @@ If(
 )
 ```
 
-### Good Comment
+#### Good Comment
 
 ```powerfx
 // Finance policy requires manager approval before a request
 // can be submitted to the accounting workflow.
 ```
 
-### Poor Comment
+#### Poor Comment
 
 ```powerfx
 // Submit form
@@ -285,9 +369,7 @@ SubmitForm(frm_Request)
 
 The comment should explain **why**, not simply repeat **what** the code is doing.
 
----
-
-# In-App Commenting
+## In-App Commenting
 
 Power Apps also allows comments and notes to be added directly to screens and components outside of Power Fx formulas.
 
@@ -301,125 +383,7 @@ These comments can be useful for:
 
 > **Note:** In-app comments are optional but strongly encouraged for complex applications and shared development projects.
 
----
-
-# Solution Component Naming Standards
-
-In addition to Canvas App objects, all solution components should follow a consistent naming convention.
-
-## Solution Name
-
-### Format
-
-```text
-<<Department Code>> | <<Solution Name>>
-```
-
-### Example
-
-```text
-HRS | Staff Onboarding System
-```
-
----
-
-## Application Name
-
-### Format
-
-```text
-<<Department Code>>-<<Solution Abbreviation>>-<<Application Short Name>>
-```
-
-### Example
-
-```text
-HRS-Staff Onboarding System
-```
-
-If the application represents the primary artifact within the solution, there is no need to repeat the solution abbreviation when the application name already matches the solution name.
-
----
-
-## Power Automate Cloud Flow Name
-
-### Format
-
-```text
-<<Department Code>> | <<Solution Abbreviation>> | <<Flow Name>>
-```
-
-### Example
-
-```text
-HRS | SOS | Update Master Record
-```
-
----
-
-## Environment Variables
-
-### Format
-
-```text
-<<Department Code>> | <<Solution Abbreviation>> | <<Variable Type>> | <<Variable Name>>
-```
-
-### Examples
-
-```text
-HRS | SOS | SharePoint Site
-```
-
-```text
-HRS | SOS | SP List | Approvers
-```
-
----
-
-## Connection References
-
-### Format
-
-```text
-<<Department Code>> | <<Solution Abbreviation>> | <<Connection>>
-```
-
-### Example
-
-```text
-HRS | SOS | SharePoint
-```
-
----
-
-## Other Solution Objects
-
-When a component type is not specifically defined, apply the following standard:
-
-### Format
-
-```text
-<<Department Code>> | <<Solution Abbreviation>> | <<Object Name>>
-```
-
-### Examples
-
-```text
-HRS | SOS | Employee API
-```
-
-```text
-HRS | SOS | Manager Approver
-```
-
-```text
-HRS | SOS | Administration
-```
-
----
-
-# Summary
+## Summary
 
 I align my naming standards with Microsoft's Power Apps coding and readability recommendations, while incorporating several intentional deviations designed to improve accessibility, reduce naming conflicts, and simplify maintenance. These standards promote:
 
@@ -427,4 +391,8 @@ I align my naming standards with Microsoft's Power Apps coding and readability r
 - Better accessibility compliance
 - Faster troubleshooting
 - Easier application support
-- Consistent development practices431- Improved knowledge sharing across the team432- Long-term maintainability of Power Platform solutions433 434All Power Platform solutions developed within Buckeye should follow these standards unless an approved exception has been documented.
+- Consistent development practices
+- Improved knowledge sharing across the team
+- Long-term maintainability of Power Platform solutions
+
+All Power Platform solutions developed should follow these standards unless an approved exception has been documented.
