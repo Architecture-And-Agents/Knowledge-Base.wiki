@@ -25,8 +25,15 @@ When an agent has been inactive for some time, the agent should be reset for the
 
 ![Screen Shot of Copilot Studio Inactive User Trigger](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/CopilotStudio_InactiveUserTrigger.png)
 
+![Screen Shot of Copilot Studio Inactive User Properties](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/CopilotStudio_InactivityProperties.png)
+
 - Add the number in seconds using Formula.
+
+![Screen Shot of Copilot Studio Inactive User Properties](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/CopilotStudio_InactivityProperties1.png)
+
 - Add a message node as well.
+
+![Screen Shot of Copilot Studio Inactive User Properties](https://github.com/Architecture-And-Agents/Knowledge-Base/blob/main/CopilotStudio_InsertMessage.png)
 
 > This functionality will not work in test mode. It will only work once deployed.
 
